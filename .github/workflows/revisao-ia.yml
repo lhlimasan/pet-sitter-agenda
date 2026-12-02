@@ -1,0 +1,46 @@
+name: Revisão Automatizada por IA
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  revisao-ia:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código com histórico
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verificar credencial configurada
+        id: check
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "Aviso: segredo GEMINI_API_KEY não configurado no repositório. Rode o papel papel-revisor localmente no agy."
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Gerar diff e executar revisão headless
+        if: steps.check.outputs.enabled == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          git diff origin/${{ github.base_ref }}...HEAD > diff.txt
+          cat .agents/skills/papel-revisor/SKILL.md docs/specs/*.md diff.txt > contexto-revisao.txt
+          echo "### Revisão Automatizada (CI)" > revisao.md
+          echo "Configure o binário do Antigravity CLI (agy) ou Gemini CLI no runner corporativo para executar:" >> revisao.md
+          echo '```bash' >> revisao.md
+          echo 'agy -p "Revise contexto-revisao.txt contra as SPECs e responda APROVADO ou BLOQUEADO."' >> revisao.md
+          echo '```' >> revisao.md
+          gh pr comment "$PR_NUMBER" --body-file revisao.md

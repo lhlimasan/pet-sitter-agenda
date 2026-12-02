@@ -1,0 +1,16 @@
+{
+  "bloqueia-segredo": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ../scripts/bloqueia-segredo.js",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

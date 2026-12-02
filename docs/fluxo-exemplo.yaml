@@ -1,0 +1,42 @@
+# Fluxo da Mini-Fábrica — pet-sitter-agenda
+# Copie este arquivo para docs/fluxo.yaml no Lab 4 e marque "# portão humano" onde uma pessoa decide.
+
+projeto: pet-sitter-agenda
+versao: 1.0
+
+etapas:
+  - id: 1
+    nome: Especificação (SPEC)
+    responsavel: pessoa
+    entrega: docs/specs/SPEC-###.md com critérios testáveis e fora de escopo
+    portao_saida: revisão pela dupla + crítica do agente (/revisar-spec)
+
+  - id: 2
+    nome: Planejamento
+    responsavel: agente:papel-planejador
+    entrega: lista de perguntas abertas e plano por critério (CA-#) sem alterar código
+    portao_saida: aprovação explícita de uma pessoa da dupla
+
+  - id: 3
+    nome: Construção (TDD)
+    responsavel: agente:papel-construtor
+    entrega: teste vermelho -> código mínimo -> npm test verde
+    portao_saida: todos os testes passando + hook de segredos verde
+
+  - id: 4
+    nome: Revisão Independente
+    responsavel: agente:papel-revisor
+    entrega: parecer APROVADO ou BLOQUEADO com tabela critério -> teste
+    portao_saida: parecer APROVADO com contexto limpo
+
+  - id: 5
+    nome: Pull Request e CI
+    responsavel: sistema:github-actions + pessoa
+    entrega: PR pequeno ligado à SPEC com check "testes" verde
+    portao_saida: revisão humana do diff e merge na main
+
+  - id: 6
+    nome: Lições Aprendidas
+    responsavel: pessoa
+    entrega: registro em docs/licoes/L-##.md e atualização de regra/skill/hook se houve falha
+    portao_saida: commit citando a lição (a fábrica aprendeu)

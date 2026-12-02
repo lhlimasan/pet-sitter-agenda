@@ -1,0 +1,3 @@
+#!/bin/sh
+node scripts/bloqueia-segredo.js --git || exit 1
+npm test --silent || exit 1

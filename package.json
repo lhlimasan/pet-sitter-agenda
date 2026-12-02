@@ -1,0 +1,14 @@
+{
+  "name": "pet-sitter-agenda",
+  "version": "1.0.0",
+  "description": "API de agendamento para Pet Sitters — Projeto prático do curso Engenharia de Software na Era Agêntica",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "hooks:git": "node scripts/instalar-hooks.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
